@@ -223,14 +223,14 @@ running it.
 
 | What | Endpoint | Price |
 |---|---|---|
-| Taobao & Tmall search, about 10 products a page | [`taobao.products.search`](https://okdata.online/apis/taobao/products/search/?src=gh-taobao-1688-price-monitor) | $0.043 |
-| Taobao & Tmall product details | [`taobao.products.get`](https://okdata.online/apis/taobao/products/get/?src=gh-taobao-1688-price-monitor) | $0.033 |
-| 1688 search, about 20 products a page | [`alibaba_1688.products.search`](https://okdata.online/apis/alibaba_1688/products/search/?src=gh-taobao-1688-price-monitor) | $0.022 |
-| 1688 product details | [`alibaba_1688.products.get`](https://okdata.online/apis/alibaba_1688/products/get/?src=gh-taobao-1688-price-monitor) | $0.022 |
-| Xianyu search, about 10 listings a page | [`xianyu.products.search`](https://okdata.online/apis/xianyu/products/search/?src=gh-taobao-1688-price-monitor) | $0.022 |
-| Xianyu listing details | [`xianyu.products.get`](https://okdata.online/apis/xianyu/products/get/?src=gh-taobao-1688-price-monitor) | $0.022 |
-| Douyin Shop search, about 30 products a page | [`douyin_shop.products.search`](https://okdata.online/apis/douyin_shop/products/search/?src=gh-taobao-1688-price-monitor) | $0.054 |
-| Douyin Shop product details | [`douyin_shop.products.get`](https://okdata.online/apis/douyin_shop/products/get/?src=gh-taobao-1688-price-monitor) | $0.039 |
+| Taobao & Tmall search, about 10 products a page | [`taobao.products.search`](https://okdata.online/apis/taobao/products/search/?src=gh-taobao-1688-price-monitor) | $0.075 |
+| Taobao & Tmall product details | [`taobao.products.get`](https://okdata.online/apis/taobao/products/get/?src=gh-taobao-1688-price-monitor) | $0.06 |
+| 1688 search, about 20 products a page | [`alibaba_1688.products.search`](https://okdata.online/apis/alibaba_1688/products/search/?src=gh-taobao-1688-price-monitor) | $0.035 |
+| 1688 product details | [`alibaba_1688.products.get`](https://okdata.online/apis/alibaba_1688/products/get/?src=gh-taobao-1688-price-monitor) | $0.035 |
+| Xianyu search, about 10 listings a page | [`xianyu.products.search`](https://okdata.online/apis/xianyu/products/search/?src=gh-taobao-1688-price-monitor) | $0.035 |
+| Xianyu listing details | [`xianyu.products.get`](https://okdata.online/apis/xianyu/products/get/?src=gh-taobao-1688-price-monitor) | $0.035 |
+| Douyin Shop search, about 30 products a page | [`douyin_shop.products.search`](https://okdata.online/apis/douyin_shop/products/search/?src=gh-taobao-1688-price-monitor) | $0.095 |
+| Douyin Shop product details | [`douyin_shop.products.get`](https://okdata.online/apis/douyin_shop/products/get/?src=gh-taobao-1688-price-monitor) | $0.06 |
 
 One keyword on Taobao and 1688, once a day: 2 calls, $0.065 a day, about $2 a month. One keyword on all four
 platforms: 4 calls, $0.141. Before calling anything, the script reads the current prices from the public catalog
