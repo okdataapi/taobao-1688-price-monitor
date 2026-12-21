@@ -6,8 +6,8 @@ you track by ID, appends one row per product to <out>/snapshots.csv, and prints 
 and highest price on each platform, the tracked products, the biggest price drops since the last run, and the
 products that are new. Run it every day from cron or GitHub Actions and the CSV becomes a price history.
 
-Data comes from the okdata API (https://okdata.online/?src=gh-taobao-1688-price-monitor). A search page is $0.043
-on Taobao, $0.022 on 1688 and Xianyu and $0.054 on Douyin Shop; the live prices are read from the free catalog
+Data comes from the okdata API (https://okdata.online/?src=gh-taobao-1688-price-monitor). A search page is $0.075
+on Taobao, $0.035 on 1688 and Xianyu and $0.095 on Douyin Shop; the live prices are read from the free catalog
 before every run. Python 3.9+, standard library only. The key goes in the OKDATA_API_KEY environment variable.
 
     python3 monitor.py --keyword 露营灯
@@ -44,10 +44,10 @@ PLATFORMS = {
     "douyin_shop": ("douyin_shop.products.search", "douyin_shop.products.get"),
 }
 PRICES = {
-    "taobao.products.search": Decimal("0.043"), "taobao.products.get": Decimal("0.033"),
-    "alibaba_1688.products.search": Decimal("0.022"), "alibaba_1688.products.get": Decimal("0.022"),
-    "xianyu.products.search": Decimal("0.022"), "xianyu.products.get": Decimal("0.022"),
-    "douyin_shop.products.search": Decimal("0.054"), "douyin_shop.products.get": Decimal("0.039"),
+    "taobao.products.search": Decimal("0.075"), "taobao.products.get": Decimal("0.06"),
+    "alibaba_1688.products.search": Decimal("0.035"), "alibaba_1688.products.get": Decimal("0.035"),
+    "xianyu.products.search": Decimal("0.035"), "xianyu.products.get": Decimal("0.035"),
+    "douyin_shop.products.search": Decimal("0.095"), "douyin_shop.products.get": Decimal("0.06"),
 }
 DEFAULT_PLATFORMS = ("taobao", "alibaba_1688")
 ALIASES = {"1688": "alibaba_1688", "tmall": "taobao", "goofish": "xianyu", "douyin": "douyin_shop"}
@@ -167,7 +167,8 @@ class Okdata:
         """Current prices from the free catalog (no key needed); the built-in table if it cannot be read."""
         try:
             data = request_json(f"{API}/v1/catalog", self._headers(None), self.sleep)["data"]
-            live = {e["id"]: dollars(e.get("maxCharge")) for e in data["endpoints"]}
+            live = {name: dollars(e.get("maxCharge")) for e in data["endpoints"]
+                    for name in [e["id"], *(e.get("previousIds") or [])]}
             self.caps = {k: live.get(k) or v for k, v in PRICES.items()}
         except (ApiError, KeyError, TypeError, AttributeError):
             self.caps = dict(PRICES)

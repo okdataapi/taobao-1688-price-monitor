@@ -72,17 +72,17 @@ class MonitorTest(unittest.TestCase):
         return list(csv.DictReader(io.StringIO(self.snapshots())))
 
     def test_two_runs_append_one_csv_and_report_drops_and_new_products(self) -> None:
-        code, out, log = self.run_tool(*ARGS, "--pages", "2", run=0)
+        code, out, log = self.run_tool(*ARGS, "--pages", "2", "--budget", "1", run=0)
         self.assertEqual(code, 0, log)
         self.assertIn("(first run)", out)
         self.assertIn("spent $0.16", log)  # 5 search pages + 3 tracked products
-        code, out, log = self.run_tool(*ARGS, "--pages", "2", run=1)
+        code, out, log = self.run_tool(*ARGS, "--pages", "2", "--budget", "1", run=1)
         self.assertEqual(code, 0, log)
         self.assertEqual(self.snapshots(), (FIXTURES / "expected-snapshots.csv").read_text(encoding="utf-8"))
         self.assertEqual(out, (FIXTURES / "expected-report.txt").read_text(encoding="utf-8"))
 
     def test_search_parameters(self) -> None:
-        self.run_tool(*ARGS, "--pages", "2", run=0)
+        self.run_tool(*ARGS, "--pages", "2", "--budget", "1", run=0)
         calls = [(r["path"], r["query"]) for r in self.api.paid()]
         searches = [(path.split("/")[2], q) for path, q in calls if path.endswith("/search")]
         self.assertEqual({q["query"] for _, q in searches}, {"保温 杯"})
@@ -94,15 +94,15 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(details, ["3800712905230516353", "594208233163", "929052713117"])
 
     def test_report_in_chinese(self) -> None:
-        self.run_tool(*ARGS, "--pages", "2", run=0)
-        code, out, log = self.run_tool(*ARGS, "--pages", "2", "--lang", "zh", run=1)
+        self.run_tool(*ARGS, "--pages", "2", "--budget", "1", run=0)
+        code, out, log = self.run_tool(*ARGS, "--pages", "2", "--budget", "1", "--lang", "zh", run=1)
         self.assertEqual(code, 0, log)
         self.assertEqual(out, (FIXTURES / "expected-report-zh.txt").read_text(encoding="utf-8"))
         self.assertIn("https://okdata.online/zh/", tool.links("zh")[0])
 
     def test_report_only_reprints_without_calling(self) -> None:
-        self.run_tool(*ARGS, "--pages", "2", run=0)
-        self.run_tool(*ARGS, "--pages", "2", run=1)
+        self.run_tool(*ARGS, "--pages", "2", "--budget", "1", run=0)
+        self.run_tool(*ARGS, "--pages", "2", "--budget", "1", run=1)
         before = len(self.api.requests)
         code, out, _ = self.run_tool("--report-only", key="")
         self.assertEqual(code, 0)
@@ -139,20 +139,27 @@ class MonitorTest(unittest.TestCase):
         code, _, log = self.run_tool(*ARGS, "--dry-run", key="")
         self.assertEqual(code, 0, log)
         self.assertEqual(self.api.paid(), [])
-        self.assertIn("at most $0.224", log)  # 0.043 + 0.022 + 0.022 + 0.054, then 0.022 + 0.022 + 0.039
+        self.assertIn("at most $0.37", log)  # 0.075 + 0.035 + 0.035 + 0.095, then 0.035 + 0.035 + 0.06
         self.assertFalse((self.out / "snapshots.csv").exists())
 
     def test_default_platforms_are_taobao_and_1688(self) -> None:
         code, _, log = self.run_tool("--keyword", "保温杯", "--dry-run", key="")
         self.assertEqual(code, 0)
-        self.assertIn("at most $0.065", log)
+        self.assertIn("at most $0.11", log)
         self.assertNotIn("xianyu", log)
 
     def test_live_catalog_prices_win(self) -> None:
         self.api.prices = {"taobao.products.search": "0.05"}
         code, _, log = self.run_tool("--keyword", "保温杯", "--dry-run", key="")
         self.assertEqual(code, 0)
-        self.assertIn("at most $0.072", log)  # 0.05 live + 0.022 built in
+        self.assertIn("at most $0.085", log)  # 0.05 live + 0.035 built in
+
+    def test_a_price_listed_under_an_earlier_id_is_found(self) -> None:
+        self.api.prices = {"taobao.renamed.search": "0.05"}
+        self.api.previous = {"taobao.renamed.search": ["taobao.products.search"]}
+        code, _, log = self.run_tool("--keyword", "保温杯", "--dry-run", key="")
+        self.assertEqual(code, 0)
+        self.assertIn("at most $0.085", log)  # 0.05 listed under the earlier id + 0.035 built in
 
     def test_over_budget_calls_nothing(self) -> None:
         code, _, log = self.run_tool(*ARGS, "--pages", "5", run=0)
@@ -214,14 +221,14 @@ class MonitorTest(unittest.TestCase):
 
     def test_retry_reuses_the_idempotency_key(self) -> None:
         answers = [(503, error("service_unavailable", retry="yes")),
-                   (200, ok("taobao.products.search", items=[], amount="0.043"))]
+                   (200, ok("taobao.products.search", items=[], amount="0.075"))]
         self.api.routes["/v1/taobao/products/search"] = lambda q: answers.pop(0)
         client = tool.Okdata(TEST_KEY, sleep=lambda s: None)
         client.call("taobao.products.search", query="保温杯")
         keys = [r["headers"]["idempotency-key"] for r in self.api.paid()]
         self.assertEqual(len(keys), 2)
         self.assertEqual(keys[0], keys[1])
-        self.assertEqual(client.spent, Decimal("0.043"))
+        self.assertEqual(client.spent, Decimal("0.075"))
 
 
 class RowTest(unittest.TestCase):

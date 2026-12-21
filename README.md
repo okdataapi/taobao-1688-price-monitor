@@ -10,8 +10,8 @@ to follow particular listings. Run it every day and the report also lists the bi
 that are new since the last run.
 
 One Python file, standard library only. No Taobao, 1688 or Douyin account, no Chinese phone number, no cookies, no
-browser automation: the data comes from the [okdata](https://okdata.online/?src=gh-taobao-1688-price-monitor) API. A search page costs $0.022 on 1688
-and Xianyu, $0.043 on Taobao and $0.054 on Douyin Shop; the default run (one keyword on Taobao and 1688) is $0.065. To
+browser automation: the data comes from the [okdata](https://okdata.online/?src=gh-taobao-1688-price-monitor) API. A search page costs $0.035 on 1688
+and Xianyu, $0.075 on Taobao and $0.095 on Douyin Shop; the default run (one keyword on Taobao and 1688) is $0.11. To
 try it in the browser first, open the Colab notebook (badge above): it asks for your key, takes a snapshot and charts
 the prices by platform.
 
@@ -99,7 +99,7 @@ export OKDATA_API_KEY=okd_...     # keep it out of code and commits
 # see the plan and the most it can cost first (no key needed)
 python3 monitor.py --keyword 露营灯 --dry-run
 
-# Python 3.9+. Taobao and 1688 by default: 2 calls, $0.065
+# Python 3.9+. Taobao and 1688 by default: 2 calls, $0.11
 python3 monitor.py --keyword 露营灯
 
 # all four platforms, plus two products followed by ID
@@ -232,8 +232,8 @@ running it.
 | Douyin Shop search, about 30 products a page | [`douyin_shop.products.search`](https://okdata.online/apis/douyin_shop/products/search/?src=gh-taobao-1688-price-monitor) | $0.095 |
 | Douyin Shop product details | [`douyin_shop.products.get`](https://okdata.online/apis/douyin_shop/products/get/?src=gh-taobao-1688-price-monitor) | $0.06 |
 
-One keyword on Taobao and 1688, once a day: 2 calls, $0.065 a day, about $2 a month. One keyword on all four
-platforms: 4 calls, $0.141. Before calling anything, the script reads the current prices from the public catalog
+One keyword on Taobao and 1688, once a day: 2 calls, $0.11 a day, about $3.30 a month. One keyword on all four
+platforms: 4 calls, $0.24. Before calling anything, the script reads the current prices from the public catalog
 (`GET https://api.okdata.online/v1/catalog`, no key needed), prints the most the run can cost and refuses runs over
 `--budget`.
 
@@ -308,7 +308,7 @@ Cursor, Dify and other clients: see [okdata.online/mcp](https://okdata.online/mc
 
 适合跨境卖家找货源前拿 1688 出厂价对比淘宝零售价，品牌方看自己的品类在国内卖什么价、谁在压价，采购和研究人员攒价格序列，也适合给 AI 智能体接国内电商的实时价格。
 
-一个 Python 文件，只用标准库，Python 3.9 以上就能跑；也可以先在浏览器里试：[Colab 笔记本](https://colab.research.google.com/github/okdataapi/taobao-1688-price-monitor/blob/main/price_monitor.ipynb)。**不用登录淘宝、1688 或抖音，不用 Cookie，不开浏览器**。数据来自 [okdata](https://okdata.online/zh/?src=gh-taobao-1688-price-monitor)，搜索一页：1688 和闲鱼 $0.022，淘宝 $0.043，抖音电商 $0.054。
+一个 Python 文件，只用标准库，Python 3.9 以上就能跑；也可以先在浏览器里试：[Colab 笔记本](https://colab.research.google.com/github/okdataapi/taobao-1688-price-monitor/blob/main/price_monitor.ipynb)。**不用登录淘宝、1688 或抖音，不用 Cookie，不开浏览器**。数据来自 [okdata](https://okdata.online/zh/?src=gh-taobao-1688-price-monitor)，搜索一页：1688 和闲鱼 $0.035，淘宝 $0.075，抖音电商 $0.095。
 
 ### 快速开始
 
@@ -323,7 +323,7 @@ export OKDATA_API_KEY=okd_...     # 别写进代码和提交记录
 # 先看计划和最多花多少钱（不用 Key，不花钱）
 python3 monitor.py --keyword 露营灯 --lang zh --dry-run
 
-# 默认只搜淘宝和 1688：2 次调用，$0.065
+# 默认只搜淘宝和 1688：2 次调用，$0.11
 python3 monitor.py --keyword 露营灯 --lang zh
 
 # 四个平台都搜，再按 ID 跟踪两个商品
@@ -414,7 +414,7 @@ $ python3 monitor.py --keyword 露营灯 --platforms all --track taobao:82738919
 
 ### 花多少钱
 
-一个关键词只搜淘宝和 1688，每天一次：2 次调用，每天 $0.065，一个月约 $2。四个平台都搜是 4 次调用 $0.141。跟踪商品每个每次：淘宝 $0.033，1688 和闲鱼 $0.022，抖音电商 $0.039。脚本调用前会先读公开价格表（不用 Key），打印这次最多花多少钱，超过 `--budget` 就不跑。
+一个关键词只搜淘宝和 1688，每天一次：2 次调用，每天 $0.11，一个月约 $3.3。四个平台都搜是 4 次调用 $0.24。跟踪商品每个每次：淘宝 $0.06，1688 和闲鱼 $0.035，抖音电商 $0.06。脚本调用前会先读公开价格表（不用 Key），打印这次最多花多少钱，超过 `--budget` 就不跑。
 
 同一个 Key 还能取这些平台的商品评价、店铺商品列表和规格库存，以及其他 72 个平台的数据，见 [淘宝天猫](https://okdata.online/zh/apis/taobao/?src=gh-taobao-1688-price-monitor)、[1688](https://okdata.online/zh/apis/alibaba_1688/?src=gh-taobao-1688-price-monitor)、[闲鱼](https://okdata.online/zh/apis/xianyu/?src=gh-taobao-1688-price-monitor)、[抖音电商](https://okdata.online/zh/apis/douyin_shop/?src=gh-taobao-1688-price-monitor) 接口列表。相关问答：[人在海外怎么让 AI 或脚本去 1688 找货源、查工厂价](https://okdata.online/zh/answers/1688-supplier-search-outside-china/?src=gh-taobao-1688-price-monitor)、[闲鱼商品怎么按关键词搜索并导出](https://okdata.online/zh/answers/xianyu-search-export/?src=gh-taobao-1688-price-monitor)、[抖音电商的商品和评价数据怎么拿](https://okdata.online/zh/answers/douyin-shop-products-reviews/?src=gh-taobao-1688-price-monitor)、[淘宝天猫商品评价怎么批量导出](https://okdata.online/zh/answers/taobao-tmall-reviews-export/?src=gh-taobao-1688-price-monitor)。
 
