@@ -87,7 +87,7 @@ with `python3 monitor.py --report-only --out examples`.
 
 ## Quick start
 
-1. Get an API key at [okdata.online](https://okdata.online/signup/?src=gh-taobao-1688-price-monitor) ($0.20 of trial credit). After that you
+1. Get an API key at [okdata.online](https://okdata.online/signup/?src=gh-taobao-1688-price-monitor) (new accounts usually get $0.20 of trial credit). After that you
    pay per call; there is no subscription.
 2. Put it in your environment and run:
 
@@ -312,7 +312,7 @@ Cursor, Dify and other clients: see [okdata.online/mcp](https://okdata.online/mc
 
 ### 快速开始
 
-1. 在 [okdata](https://okdata.online/zh/signup/?src=gh-taobao-1688-price-monitor) 注册拿一个 Key（以 `okd_` 开头，新 key 自带 $0.20 试用额度），之后按次付费，不用订阅。
+1. 在 [okdata](https://okdata.online/zh/signup/?src=gh-taobao-1688-price-monitor) 注册拿一个 Key（以 `okd_` 开头，新注册的账户一般自带 $0.20 试用额度），之后按次付费，不用订阅。
 2. 运行：
 
 ```bash
@@ -416,7 +416,7 @@ $ python3 monitor.py --keyword 露营灯 --platforms all --track taobao:82738919
 
 一个关键词只搜淘宝和 1688，每天一次：2 次调用，每天 $0.11，一个月约 $3.3。四个平台都搜是 4 次调用 $0.24。跟踪商品每个每次：淘宝 $0.06，1688 和闲鱼 $0.035，抖音电商 $0.06。脚本调用前会先读公开价格表（不用 Key），打印这次最多花多少钱，超过 `--budget` 就不跑。
 
-同一个 Key 还能取这些平台的商品评价、店铺商品列表和规格库存，以及其他 126 个平台的数据，见 [淘宝天猫](https://okdata.online/zh/apis/taobao/?src=gh-taobao-1688-price-monitor)、[1688](https://okdata.online/zh/apis/alibaba_1688/?src=gh-taobao-1688-price-monitor)、[闲鱼](https://okdata.online/zh/apis/xianyu/?src=gh-taobao-1688-price-monitor)、[抖音电商](https://okdata.online/zh/apis/douyin_shop/?src=gh-taobao-1688-price-monitor) 接口列表。相关问答：[人在海外怎么让 AI 或脚本去 1688 找货源、查工厂价](https://okdata.online/zh/answers/1688-supplier-search-outside-china/?src=gh-taobao-1688-price-monitor)、[闲鱼商品怎么按关键词搜索并导出](https://okdata.online/zh/answers/xianyu-search-export/?src=gh-taobao-1688-price-monitor)、[抖音电商的商品和评价数据怎么拿](https://okdata.online/zh/answers/douyin-shop-products-reviews/?src=gh-taobao-1688-price-monitor)、[淘宝天猫商品评价怎么批量导出](https://okdata.online/zh/answers/taobao-tmall-reviews-export/?src=gh-taobao-1688-price-monitor)。
+同一个 Key 还能取这些平台的商品评价、店铺商品列表和规格库存，以及其他 140 多个平台的数据，见 [淘宝天猫](https://okdata.online/zh/apis/taobao/?src=gh-taobao-1688-price-monitor)、[1688](https://okdata.online/zh/apis/alibaba_1688/?src=gh-taobao-1688-price-monitor)、[闲鱼](https://okdata.online/zh/apis/xianyu/?src=gh-taobao-1688-price-monitor)、[抖音电商](https://okdata.online/zh/apis/douyin_shop/?src=gh-taobao-1688-price-monitor) 接口列表。相关问答：[人在海外怎么让 AI 或脚本去 1688 找货源、查工厂价](https://okdata.online/zh/answers/1688-supplier-search-outside-china/?src=gh-taobao-1688-price-monitor)、[闲鱼商品怎么按关键词搜索并导出](https://okdata.online/zh/answers/xianyu-search-export/?src=gh-taobao-1688-price-monitor)、[抖音电商的商品和评价数据怎么拿](https://okdata.online/zh/answers/douyin-shop-products-reviews/?src=gh-taobao-1688-price-monitor)、[淘宝天猫商品评价怎么批量导出](https://okdata.online/zh/answers/taobao-tmall-reviews-export/?src=gh-taobao-1688-price-monitor)。
 
 ### 每天自动跑
 
